@@ -1,0 +1,17 @@
+
+vpc_name = 
+vpc_cidr = 
+public_cidr_block =
+private_cidr_block = 
+public_availability_zones = 
+private_availability_zones = 
+alb_name = 
+launch_template_name = 
+target_group_name = 
+autoscaling_group_name =
+ami_id = 
+instance_type = 
+user_data =
+desired_capacity = 
+max_size = 
+min_size =
