@@ -21,6 +21,8 @@ module "alb" {
   vpc_id             = module.vpc.vpc_id
   alb_sg_id          = module.sg.alb_sg_id
   target_group_name  = var.target_group_name
+  domain_name        = var.domain_name
+  certificate_arn    = var.certificate_arn
 }
 
 

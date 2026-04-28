@@ -1,5 +1,5 @@
 resource "aws_launch_template" "launch_template" {
-  name_prefix   = "${var.launch_template_name}-"
+  name_prefix   = "${var.launch_template_name}"
   image_id      = var.ami_id
   instance_type = var.instance_type
 
@@ -20,7 +20,7 @@ resource "aws_launch_template" "launch_template" {
 }
 
 resource "aws_autoscaling_group" "asg" {
-  name             = "${var.autoscaling_group_name}-"
+  name             = "${var.autoscaling_group_name}"
   desired_capacity = var.desired_capacity
   max_size         = var.max_size
   min_size         = var.min_size

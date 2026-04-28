@@ -240,6 +240,12 @@ provider "aws" {
 
 ---
 
+## Output Image
+
+<p align="center">
+  <img src="./public/output.png" width="80%" height="80%">
+</p>
+
 
 ## 📚 Additional Resources
 

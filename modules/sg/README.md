@@ -16,18 +16,20 @@ This module creates security groups for ALB and EC2 instances with ingress/egres
 
 ---
 
+
 ### **2. ALB Ingress Rule (aws_vpc_security_group_ingress_rule)**
 
 **Configuration**:
-- **Port**: 80 (HTTP)
+- **Ports**: 80 (HTTP) and 443 (HTTPS)
 - **Protocol**: TCP
 - **Source**: 0.0.0.0/0 (anywhere)
 
-**What it does**: Allows anyone on internet to reach ALB on port 80.
+**What it does**: Allows internet traffic to reach the ALB on both HTTP and HTTPS.
 
-**Why**: Users need internet access to your application.
+**Why**: Module creates an HTTP listener (redirects to HTTPS) and an HTTPS listener; ALB must accept both ports so browsers can connect and be redirected to TLS.
 
 ---
+
 
 ### **3. ALB Egress Rule (aws_vpc_security_group_egress_rule)**
 
@@ -36,9 +38,9 @@ This module creates security groups for ALB and EC2 instances with ingress/egres
 - **Protocol**: TCP
 - **Destination**: EC2 Security Group
 
-**What it does**: Allows ALB to forward traffic to EC2 instances.
+**What it does**: Allows ALB to forward traffic to EC2 instances on port 80 (target group port).
 
-**Why**: ALB needs to send requests to EC2.
+**Why**: Even when ALB receives HTTPS, it terminates TLS and forwards plain HTTP to targets on port 80 (module target group uses port 80).
 
 ---
 
@@ -50,6 +52,7 @@ This module creates security groups for ALB and EC2 instances with ingress/egres
 
 ---
 
+
 ### **5. EC2 Ingress Rule (aws_vpc_security_group_ingress_rule)**
 
 **Configuration**:
@@ -57,9 +60,9 @@ This module creates security groups for ALB and EC2 instances with ingress/egres
 - **Protocol**: TCP
 - **Source**: ALB Security Group
 
-**What it does**: Allows only ALB to send HTTP traffic to EC2.
+**What it does**: Allows only ALB to send HTTP traffic to EC2 instances (ALB forwards to port 80).
 
-**Why**: Restricts access to EC2 (internet cannot directly reach it).
+**Why**: Keeps EC2 instances private and only reachable via the ALB (least privilege). The module intentionally does not open port 443 on EC2 because TLS is terminated at the ALB.
 
 **🔴 CRITICAL**: Without this, ALB cannot reach EC2!
 

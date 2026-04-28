@@ -25,3 +25,8 @@ terraform.rc
 
 # Ignore lock files created during terraform apply
 .terraform.tfstate.lock.info
+
+# Ignore plan output files
+after-https
+before-https
+

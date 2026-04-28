@@ -17,6 +17,7 @@ This module creates a Launch Template and Auto Scaling Group to manage EC2 insta
 - `instance_type`: Size of instance (t2.micro, t2.small, etc.)
 - `security_groups`: EC2 security group ID
 - `user_data`: Bash script executed on instance startup
+- `create_before_destroy` : Will create new instace first then will delete old resources.
 
 **Why**: Every EC2 created from this template has same configuration.
 
@@ -83,8 +84,6 @@ echo "<h1>Success!..." > /var/www/html/index.html   # Create homepage
 | Output | Description |
 |--------|-------------|
 | `asg_name` | Name of Auto Scaling Group |
-| `asg_arn` | ARN of Auto Scaling Group |
-| `launch_template_id` | ID of launch template |
 
 ---
 
@@ -187,24 +186,5 @@ On unhealthy:
 - **Security Group**: Only accepts traffic from ALB (port 80)
 - **No Public IPs**: Instances cannot be directly SSH'd (unless bastion)
 - **User Data**: Runs as ec2-user (not root)
-
----
-
-## 🐛 Troubleshooting
-
-**Issue**: Instances not spinning up
-- **Check**: Private subnets are correct
-- **Check**: EC2 security group ID is correct
-- **Check**: IAM permissions allow EC2 creation
-
-**Issue**: Instances spin up but don't get traffic
-- **Check**: User data ran (check `/var/log/cloud-init-output.log` on EC2)
-- **Check**: Apache is running (`systemctl status apache2`)
-- **Check**: ALB health checks passing
-
-**Issue**: ASG keeps replacing instances
-- **Check**: user_data has errors preventing Apache from starting
-- **Check**: Health check path `/` returns HTTP 200
-- **Check**: `/var/www/html/index.html` file exists
 
 ---

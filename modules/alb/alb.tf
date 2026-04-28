@@ -1,7 +1,7 @@
 resource "aws_lb" "main_alb" {
   name                       = var.alb_name
-  internal                   = false
   load_balancer_type         = "application"
+  internal                   = false
   subnets                    = var.public_subnets_ids
   enable_deletion_protection = false
   security_groups            = [var.alb_sg_id]
